@@ -163,6 +163,21 @@ export default function HomeScreen({ navigation }: any) {
           </View>
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
+
+                <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('History')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.textDim + '33' }]}>
+            <Text style={styles.icon}>🕘</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>My History</Text>
+            <Text style={styles.featureDesc}>See your recent checks on this phone</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );

@@ -13,6 +13,7 @@ import IncidentScreen from './src/screens/IncidentScreen';
 import TipsQuizScreen from './src/screens/TipsQuizScreen';
 import WifiSafetyScreen from './src/screens/WifiSafetyScreen';
 import CveScreen from './src/screens/CveScreen';
+import HistoryScreen from './src/screens/HistoryScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -36,6 +37,7 @@ export default function App() {
         <Stack.Screen name="TipsQuiz" component={TipsQuizScreen} options={{ title: 'Tips & Quiz' }} />
         <Stack.Screen name="WifiSafety" component={WifiSafetyScreen} options={{ title: 'Wi-Fi Safety' }} />
         <Stack.Screen name="Cve" component={CveScreen} options={{ title: 'CVE Lookup' }} />
+        <Stack.Screen name="History" component={HistoryScreen} options={{ title: 'My History' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
