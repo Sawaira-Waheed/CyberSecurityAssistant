@@ -146,4 +146,40 @@ app.post('/api/analyze-message', async (req, res) => {
     res.status(502).json({ error: 'AI service is unavailable.' });
   }
 });
+// CVE lookup via NIST NVD (free, no key needed for light use)
+app.post('/api/cve', async (req, res) => {
+  const { cveId } = req.body;
+
+  if (typeof cveId !== 'string' || !/^CVE-\d{4}-\d{4,}$/i.test(cveId.trim())) {
+    return res.status(400).json({ error: 'Enter a valid CVE ID, like CVE-2021-44228.' });
+  }
+
+  try {
+    const id = cveId.trim().toUpperCase();
+    const response = await fetch(
+      `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${encodeURIComponent(id)}`
+    );
+
+    if (!response.ok) {
+      console.error('NVD error:', response.status);
+      return res.status(502).json({ error: 'NIST NVD check failed. See the backend terminal.' });
+    }
+
+    const data = await response.json();
+    const item = data.vulnerabilities?.[0]?.cve;
+    if (!item) {
+      return res.status(404).json({ error: 'No CVE found with this ID.' });
+    }
+
+    const description = item.descriptions?.find(d => d.lang === 'en')?.value ?? 'No description.';
+    const metrics = item.metrics?.cvssMetricV31?.[0] ?? item.metrics?.cvssMetricV2?.[0];
+    const score = metrics?.cvssData?.baseScore ?? null;
+    const severity = metrics?.cvssData?.baseSeverity ?? metrics?.baseSeverity ?? 'Unknown';
+
+    res.json({ id, description, score, severity, published: item.published });
+  } catch (err) {
+    console.error(err);
+    res.status(502).json({ error: 'CVE service is unavailable.' });
+  }
+});
 app.listen(process.env.PORT || 3000, () => console.log('Backend running on port', process.env.PORT || 3000));

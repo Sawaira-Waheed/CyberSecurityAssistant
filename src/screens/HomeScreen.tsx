@@ -148,6 +148,21 @@ export default function HomeScreen({ navigation }: any) {
           </View>
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
+
+                <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('Cve')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.danger + '22' }]}>
+            <Text style={styles.icon}>🐞</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>CVE Lookup</Text>
+            <Text style={styles.featureDesc}>Look up a vulnerability by its CVE ID</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );
