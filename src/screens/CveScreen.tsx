@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { lookupCve } from '../api';
 import { colors, radius, spacing } from '../theme';
+import { addHistory } from '../history';
 
 export default function CveScreen() {
   const [cveId, setCveId] = useState('');
@@ -13,7 +14,15 @@ export default function CveScreen() {
     setLoading(true);
     setResult(null);
     try {
-      setResult(await lookupCve(cveId.trim()));
+            const data = await lookupCve(cveId.trim());
+      setResult(data);
+      if (!data.error) {
+        await addHistory({
+          feature: 'CVE Lookup',
+          input: data.id,
+          result: `${data.severity}${data.score !== null ? ` (score ${data.score})` : ''}: ${data.description}`.slice(0, 200),
+        });
+      }
     } catch {
       setResult({ error: 'Could not reach the server. Check that the backend is running.' });
     } finally {
