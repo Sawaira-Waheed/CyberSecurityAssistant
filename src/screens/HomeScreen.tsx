@@ -103,6 +103,21 @@ export default function HomeScreen({ navigation }: any) {
           </View>
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
+
+                <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('Incident')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.danger + '22' }]}>
+            <Text style={styles.icon}>🚨</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>Incident Response</Text>
+            <Text style={styles.featureDesc}>Step-by-step help if you were hacked or scammed</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );
