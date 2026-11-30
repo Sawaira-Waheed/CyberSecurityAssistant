@@ -1,33 +1,143 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { colors, radius, spacing } from '../theme';
 
 export default function HomeScreen({ navigation }: any) {
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>What do you want to check?</Text>
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={styles.hero}>
+          <Text style={styles.heroIcon}>🛡️</Text>
+          <Text style={styles.heroTitle}>Stay Safe Online</Text>
+          <Text style={styles.heroSub}>Quick security checks, right from your phone.</Text>
+        </View>
 
-      <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('LinkChecker')}>
-        <Text style={styles.cardTitle}>Link Checker</Text>
-        <Text style={styles.cardDesc}>Check if a URL is known to be dangerous</Text>
-      </TouchableOpacity>
+        <Text style={styles.sectionTitle}>Explore</Text>
 
-      <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('Password')}>
-        <Text style={styles.cardTitle}>Password Check</Text>
-        <Text style={styles.cardDesc}>See if a password appeared in data breaches</Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('LinkChecker')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.primary + '22' }]}>
+            <Text style={styles.icon}>🔗</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>Link Checker</Text>
+            <Text style={styles.featureDesc}>Check if a URL is known to be dangerous</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('Chat')}>
-        <Text style={styles.cardTitle}>Security Assistant</Text>
-        <Text style={styles.cardDesc}>Ask any cybersecurity question</Text>
+        <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('Password')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.accent + '22' }]}>
+            <Text style={styles.icon}>🔑</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>Password Check</Text>
+            <Text style={styles.featureDesc}>See if a password appeared in data breaches</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
+      </ScrollView>
+
+      <TouchableOpacity
+        style={styles.chatButton}
+        onPress={() => navigation.navigate('Chat')}
+        activeOpacity={0.85}
+      >
+        <View style={styles.chatIconBox}>
+          <Text style={styles.icon}>💬</Text>
+        </View>
+        <View style={styles.chatText}>
+          <Text style={styles.chatTitle}>Ask the Security Assistant</Text>
+          <Text style={styles.chatSub}>Any cybersecurity question, answered</Text>
+        </View>
+        <Text style={styles.arrow}>›</Text>
       </TouchableOpacity>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0f172a', padding: 20 },
-  heading: { color: '#f8fafc', fontSize: 22, fontWeight: '600', marginBottom: 20 },
-  card: { backgroundColor: '#1e293b', borderRadius: 12, padding: 18, marginBottom: 14 },
-  cardTitle: { color: '#38bdf8', fontSize: 18, fontWeight: '600' },
-  cardDesc: { color: '#94a3b8', marginTop: 4 },
+  container: { flex: 1, backgroundColor: colors.background },
+  scroll: { padding: spacing.xl, paddingBottom: spacing.xl },
+
+  hero: {
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingVertical: spacing.xl,
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.xl,
+  },
+  heroIcon: { fontSize: 44, marginBottom: spacing.sm },
+  heroTitle: { color: colors.text, fontSize: 24, fontWeight: '700' },
+  heroSub: { color: colors.textMuted, fontSize: 14, marginTop: spacing.xs, textAlign: 'center' },
+
+  sectionTitle: {
+    color: colors.textDim,
+    fontSize: 13,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: spacing.md,
+  },
+
+  featureCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.lg,
+    marginBottom: spacing.md,
+  },
+  iconBox: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.lg,
+  },
+  icon: { fontSize: 22 },
+  featureText: { flex: 1 },
+  featureTitle: { color: colors.text, fontSize: 17, fontWeight: '600' },
+  featureDesc: { color: colors.textMuted, fontSize: 13, marginTop: 3 },
+  arrow: { color: colors.textDim, fontSize: 28, marginLeft: spacing.sm },
+
+  chatButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.primaryDark,
+    margin: spacing.xl,
+    marginTop: 0,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    elevation: 6,
+    shadowColor: colors.primary,
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  chatIconBox: {
+    width: 52,
+    height: 52,
+    borderRadius: radius.md,
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.lg,
+  },
+  chatText: { flex: 1 },
+  chatTitle: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  chatSub: { color: 'rgba(255,255,255,0.8)', fontSize: 13, marginTop: 3 },
 });
