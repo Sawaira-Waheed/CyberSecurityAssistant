@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   privacy: { color: '#64748b', fontSize: 13, marginBottom: 12 },
-  button: { backgroundColor: '#0284c7', borderRadius: 10, padding: 14, alignItems: 'center' },
+  button: { backgroundColor: '#0D9488', borderRadius: 10, padding: 14, alignItems: 'center' },
   buttonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
   error: { color: '#fca5a5', marginTop: 20 },
   resultBox: {

@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0f172a', padding: 12 },
   empty: { color: '#64748b', textAlign: 'center', marginTop: 40 },
   bubble: { padding: 12, borderRadius: 12, marginVertical: 5, maxWidth: '85%' },
-  userBubble: { backgroundColor: '#0284c7', alignSelf: 'flex-end' },
+  userBubble: { backgroundColor: '#0D9488', alignSelf: 'flex-end' },
   botBubble: { backgroundColor: '#1e293b', alignSelf: 'flex-start' },
   bubbleText: { color: '#f8fafc', fontSize: 15 },
   typing: { color: '#64748b', marginVertical: 4 },
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     maxHeight: 120,
   },
-  sendButton: { backgroundColor: '#0284c7', borderRadius: 10, padding: 14, marginLeft: 8 },
+  sendButton: { backgroundColor: '#0D9488', borderRadius: 10, padding: 14, marginLeft: 8 },
   sendText: { color: '#fff', fontWeight: '600' },
   disclaimer: { color: '#64748b', fontSize: 12, textAlign: 'center', marginTop: 6 },
 });
