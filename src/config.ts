@@ -1,2 +1,3 @@
 // Android emulator: your computer's localhost is 10.0.2.2
-export const BACKEND_URL = 'http://10.0.2.2:3000';
+// Real phone via USB (adb reverse ke saath)
+export const BACKEND_URL = 'http://localhost:3000';
