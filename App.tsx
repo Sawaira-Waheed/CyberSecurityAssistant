@@ -10,6 +10,7 @@ import PasswordStrengthScreen from './src/screens/PasswordStrengthScreen';
 import ChatScreen from './src/screens/ChatScreen';
 import MessageAnalyzerScreen from './src/screens/MessageAnalyzerScreen';
 import IncidentScreen from './src/screens/IncidentScreen';
+import TipsQuizScreen from './src/screens/TipsQuizScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -30,6 +31,7 @@ export default function App() {
         <Stack.Screen name="Chat" component={ChatScreen} options={{ title: 'Security Assistant' }} />
         <Stack.Screen name="MessageAnalyzer" component={MessageAnalyzerScreen} options={{ title: 'Scam Analyzer' }} />
         <Stack.Screen name="Incident" component={IncidentScreen} options={{ title: 'Incident Response' }} />
+        <Stack.Screen name="TipsQuiz" component={TipsQuizScreen} options={{ title: 'Tips & Quiz' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

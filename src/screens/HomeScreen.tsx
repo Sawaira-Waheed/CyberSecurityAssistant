@@ -118,6 +118,21 @@ export default function HomeScreen({ navigation }: any) {
           </View>
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
+
+                <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('TipsQuiz')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.accent + '22' }]}>
+            <Text style={styles.icon}>🧠</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>Tips & Quiz</Text>
+            <Text style={styles.featureDesc}>Learn safety basics and test yourself</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );
