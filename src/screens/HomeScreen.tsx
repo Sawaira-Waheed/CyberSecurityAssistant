@@ -88,6 +88,21 @@ export default function HomeScreen({ navigation }: any) {
           </View>
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
+
+                <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('PasswordStrength')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.warning + '22' }]}>
+            <Text style={styles.icon}>📊</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>Password Strength</Text>
+            <Text style={styles.featureDesc}>Test how strong your password is</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );
