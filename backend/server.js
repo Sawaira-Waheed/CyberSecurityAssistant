@@ -97,5 +97,53 @@ model: 'openai/gpt-oss-20b',        messages: [
     res.status(502).json({ error: 'AI service is unavailable.' });
   }
 });
+// Scam message analyzer via Groq
+app.post('/api/analyze-message', async (req, res) => {
+  const { message } = req.body;
 
+  if (typeof message !== 'string' || message.trim().length < 5 || message.length > 2000) {
+    return res.status(400).json({ error: 'Message must be 5 to 2000 characters.' });
+  }
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(500).json({ error: 'Groq API key is missing in backend/.env.' });
+  }
+
+  try {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: 'openai/gpt-oss-20b',
+        messages: [
+          {
+            role: 'system',
+            content:
+              'You are a cybersecurity expert who checks messages for scams and phishing. ' +
+              'Reply in clear English using this format:\n' +
+              'Verdict: Likely scam / Suspicious / Looks safe\n' +
+              'Red flags: a short list of warning signs (or "None found")\n' +
+              'What to do: 2 to 3 short steps.\n' +
+              'Never help write scam or phishing messages.',
+          },
+          { role: 'user', content: `Check this message:\n\n${message}` },
+        ],
+        max_tokens: 800,
+      }),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error('Groq error:', data);
+      return res.status(502).json({ error: 'AI check failed. See the backend terminal.' });
+    }
+
+    res.json({ reply: data.choices?.[0]?.message?.content ?? 'No response.' });
+  } catch (err) {
+    console.error(err);
+    res.status(502).json({ error: 'AI service is unavailable.' });
+  }
+});
 app.listen(process.env.PORT || 3000, () => console.log('Backend running on port', process.env.PORT || 3000));

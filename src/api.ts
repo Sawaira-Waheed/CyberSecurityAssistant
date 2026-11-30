@@ -33,3 +33,12 @@ export async function checkPassword(password: string): Promise<number> {
   const match = text.split('\n').find(line => line.startsWith(suffix));
   return match ? parseInt(match.split(':')[1], 10) : 0;
 }
+
+export async function analyzeMessage(message: string) {
+  const res = await fetch(`${BACKEND_URL}/api/analyze-message`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message }),
+  });
+  return res.json();
+}

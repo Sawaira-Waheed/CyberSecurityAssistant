@@ -6,6 +6,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import LinkCheckerScreen from './src/screens/LinkCheckerScreen';
 import PasswordScreen from './src/screens/PasswordScreen';
 import ChatScreen from './src/screens/ChatScreen';
+import MessageAnalyzerScreen from './src/screens/MessageAnalyzerScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -14,14 +15,15 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator
         screenOptions={{
-          headerStyle: { backgroundColor: '#0f172a' },
-          headerTintColor: '#f8fafc',
+          headerStyle: { backgroundColor: '#0B1120' },
+          headerTintColor: '#F8FAFC',
         }}
       >
         <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Cyber Assistant' }} />
         <Stack.Screen name="LinkChecker" component={LinkCheckerScreen} options={{ title: 'Link Checker' }} />
         <Stack.Screen name="Password" component={PasswordScreen} options={{ title: 'Password Check' }} />
         <Stack.Screen name="Chat" component={ChatScreen} options={{ title: 'Security Assistant' }} />
+        <Stack.Screen name="MessageAnalyzer" component={MessageAnalyzerScreen} options={{ title: 'Scam Analyzer' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
