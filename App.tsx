@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import HomeScreen from './src/screens/HomeScreen';
+import LinkCheckerScreen from './src/screens/LinkCheckerScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -16,6 +17,7 @@ export default function App() {
         }}
       >
         <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Cyber Assistant' }} />
+        <Stack.Screen name="LinkChecker" component={LinkCheckerScreen} options={{ title: 'Link Checker' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
