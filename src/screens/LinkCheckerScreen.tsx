@@ -15,7 +15,7 @@ export default function LinkCheckerScreen() {
       const data = await checkUrl(url.trim());
       setResult(data);
     } catch {
-      setResult({ error: 'Server se connect nahi ho paya. Backend chal raha hai ya nahi, check karein.' });
+      setResult({ error: 'Could not reach the server. Check that the backend is running.' });
     } finally {
       setLoading(false);
     }
@@ -23,7 +23,7 @@ export default function LinkCheckerScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Link paste karein</Text>
+      <Text style={styles.label}>Paste a link</Text>
       <TextInput
         style={styles.input}
         value={url}
@@ -44,16 +44,20 @@ export default function LinkCheckerScreen() {
 
       {result && !result.error && result.safe === true && (
         <View style={[styles.resultBox, { borderColor: '#22c55e' }]}>
-          <Text style={[styles.resultTitle, { color: '#22c55e' }]}>Koi known threat nahi mila</Text>
-          <Text style={styles.resultNote}>Ye guarantee nahi hai ke link safe hai. Ehtiyat karein.</Text>
+          <Text style={[styles.resultTitle, { color: '#22c55e' }]}>No known threats found</Text>
+          <Text style={styles.resultNote}>
+            This does not guarantee the link is safe. Stay cautious.
+          </Text>
         </View>
       )}
 
       {result && !result.error && result.safe === false && (
         <View style={[styles.resultBox, { borderColor: '#ef4444' }]}>
-          <Text style={[styles.resultTitle, { color: '#ef4444' }]}>Dangerous flag hua</Text>
+          <Text style={[styles.resultTitle, { color: '#ef4444' }]}>Flagged as dangerous</Text>
           {result.threats?.map((t: string) => (
-            <Text key={t} style={styles.resultNote}>• {t.replace(/_/g, ' ').toLowerCase()}</Text>
+            <Text key={t} style={styles.resultNote}>
+              • {t.replace(/_/g, ' ').toLowerCase()}
+            </Text>
           ))}
         </View>
       )}
@@ -65,13 +69,23 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0f172a', padding: 20 },
   label: { color: '#f8fafc', fontSize: 16, marginBottom: 8 },
   input: {
-    backgroundColor: '#1e293b', color: '#f8fafc', borderRadius: 10,
-    padding: 14, fontSize: 16, marginBottom: 12,
+    backgroundColor: '#1e293b',
+    color: '#f8fafc',
+    borderRadius: 10,
+    padding: 14,
+    fontSize: 16,
+    marginBottom: 12,
   },
   button: { backgroundColor: '#0284c7', borderRadius: 10, padding: 14, alignItems: 'center' },
   buttonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
   error: { color: '#fca5a5', marginTop: 20 },
-  resultBox: { borderWidth: 1, borderRadius: 12, padding: 16, marginTop: 20, backgroundColor: '#1e293b' },
+  resultBox: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 16,
+    marginTop: 20,
+    backgroundColor: '#1e293b',
+  },
   resultTitle: { fontSize: 17, fontWeight: '600', marginBottom: 6 },
   resultNote: { color: '#cbd5e1', marginTop: 4 },
 });

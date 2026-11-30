@@ -9,8 +9,12 @@ app.use(express.json({ limit: '10kb' }));
 // Link safety check via Google Safe Browsing
 app.post('/api/check-url', async (req, res) => {
   const { url } = req.body;
+
   if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) {
-    return res.status(400).json({ error: 'Provide a valid http(s) URL.' });
+    return res.status(400).json({ error: 'Please provide a valid http(s) URL.' });
+  }
+  if (!process.env.GOOGLE_SAFE_BROWSING_KEY) {
+    return res.status(500).json({ error: 'Google API key is missing in backend/.env.' });
   }
 
   try {
@@ -31,6 +35,12 @@ app.post('/api/check-url', async (req, res) => {
       }
     );
     const data = await response.json();
+
+    if (!response.ok) {
+      console.error('Safe Browsing error:', data);
+      return res.status(502).json({ error: 'Google check failed. See the backend terminal.' });
+    }
+
     const flagged = Array.isArray(data.matches) && data.matches.length > 0;
     res.json({
       url,
@@ -38,15 +48,20 @@ app.post('/api/check-url', async (req, res) => {
       threats: flagged ? data.matches.map(m => m.threatType) : [],
     });
   } catch (err) {
-    res.status(502).json({ error: 'Link check service unavailable.' });
+    console.error(err);
+    res.status(502).json({ error: 'Link check service is unavailable.' });
   }
 });
 
-// AI security assistant via Groq (OpenAI-compatible API)
+// AI security assistant via Groq
 app.post('/api/chat', async (req, res) => {
   const { message } = req.body;
+
   if (typeof message !== 'string' || message.length === 0 || message.length > 1000) {
     return res.status(400).json({ error: 'Message must be 1 to 1000 characters.' });
+  }
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(500).json({ error: 'Groq API key is missing in backend/.env.' });
   }
 
   try {
@@ -62,8 +77,8 @@ app.post('/api/chat', async (req, res) => {
           {
             role: 'system',
             content:
-              'You are a cybersecurity assistant. Answer only security-related questions. ' +
-              'Refuse requests to create malware, exploit systems, or attack others. Be clear and concise.',
+              'You are a cybersecurity assistant. Answer only security-related questions in clear English. ' +
+              'Refuse requests to create malware, exploit systems, or attack others. Be concise.',
           },
           { role: 'user', content: message },
         ],
@@ -71,10 +86,17 @@ app.post('/api/chat', async (req, res) => {
       }),
     });
     const data = await response.json();
+
+    if (!response.ok) {
+      console.error('Groq error:', data);
+      return res.status(502).json({ error: 'AI check failed. See the backend terminal.' });
+    }
+
     res.json({ reply: data.choices?.[0]?.message?.content ?? 'No response.' });
   } catch (err) {
-    res.status(502).json({ error: 'AI service unavailable.' });
+    console.error(err);
+    res.status(502).json({ error: 'AI service is unavailable.' });
   }
 });
 
-app.listen(process.env.PORT || 3000, () => console.log('Backend running'));
+app.listen(process.env.PORT || 3000, () => console.log('Backend running on port', process.env.PORT || 3000));
