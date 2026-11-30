@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: spacing.sm,
   },
-  lengthChipActive: { backgroundColor: colors.primaryDark, borderColor: colors.primaryDark },
+lengthChipActive: { backgroundColor: '#0D9488', borderColor: '#0D9488' },
   lengthText: { color: colors.textMuted, fontWeight: '600' },
   lengthTextActive: { color: '#fff' },
   passwordBox: {
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   passwordText: { color: colors.primary, fontSize: 18, fontWeight: '600', fontFamily: 'monospace' },
   button: {
-    backgroundColor: colors.primaryDark,
+backgroundColor: '#0D9488',
     borderRadius: radius.md,
     padding: spacing.lg,
     alignItems: 'center',
