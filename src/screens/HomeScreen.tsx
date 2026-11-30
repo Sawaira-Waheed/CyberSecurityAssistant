@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   chatCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#7C3AED',
+    backgroundColor: '#0D9488',
     borderRadius: radius.lg,
     padding: spacing.lg,
     marginBottom: spacing.xl,
