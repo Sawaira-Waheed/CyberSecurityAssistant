@@ -7,6 +7,7 @@ import LinkCheckerScreen from './src/screens/LinkCheckerScreen';
 import PasswordScreen from './src/screens/PasswordScreen';
 import ChatScreen from './src/screens/ChatScreen';
 import MessageAnalyzerScreen from './src/screens/MessageAnalyzerScreen';
+import PasswordGeneratorScreen from './src/screens/PasswordGeneratorScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -22,6 +23,7 @@ export default function App() {
         <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Cyber Assistant' }} />
         <Stack.Screen name="LinkChecker" component={LinkCheckerScreen} options={{ title: 'Link Checker' }} />
         <Stack.Screen name="Password" component={PasswordScreen} options={{ title: 'Password Check' }} />
+        <Stack.Screen name="PasswordGenerator" component={PasswordGeneratorScreen} options={{ title: 'Password Generator' }} />
         <Stack.Screen name="Chat" component={ChatScreen} options={{ title: 'Security Assistant' }} />
         <Stack.Screen name="MessageAnalyzer" component={MessageAnalyzerScreen} options={{ title: 'Scam Analyzer' }} />
       </Stack.Navigator>

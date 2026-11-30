@@ -73,6 +73,21 @@ export default function HomeScreen({ navigation }: any) {
           </View>
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
+
+                <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('PasswordGenerator')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.success + '22' }]}>
+            <Text style={styles.icon}>🎲</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>Password Generator</Text>
+            <Text style={styles.featureDesc}>Create a strong random password</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );
