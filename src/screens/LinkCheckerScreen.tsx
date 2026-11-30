@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import { checkUrl } from '../api';
+import { addHistory } from '../history';
 
 export default function LinkCheckerScreen() {
   const [url, setUrl] = useState('');
@@ -13,7 +14,16 @@ export default function LinkCheckerScreen() {
     setResult(null);
     try {
       const data = await checkUrl(url.trim());
-      setResult(data);
+            setResult(data);
+      if (!data.error) {
+        await addHistory({
+          feature: 'Link Checker',
+          input: url.trim(),
+          result: data.safe
+            ? 'No known threats found'
+            : `Flagged: ${(data.threats ?? []).join(', ')}`,
+        });
+      }
     } catch {
       setResult({ error: 'Could not reach the server. Check that the backend is running.' });
     } finally {
