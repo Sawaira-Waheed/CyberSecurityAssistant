@@ -1,11 +1,22 @@
-import sha1 from 'js-sha1';
 import { BACKEND_URL } from './config';
+
+// js-sha1 ko CommonJS tarike se load kar rahe hain taake TypeScript error na de
+const sha1: (message: string) => string = require('js-sha1');
 
 export async function checkUrl(url: string) {
   const res = await fetch(`${BACKEND_URL}/api/check-url`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ url }),
+  });
+  return res.json();
+}
+
+export async function askAssistant(message: string) {
+  const res = await fetch(`${BACKEND_URL}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message }),
   });
   return res.json();
 }
