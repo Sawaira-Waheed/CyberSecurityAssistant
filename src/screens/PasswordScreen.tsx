@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import { checkPassword } from '../api';
+import { addHistory } from '../history';
 
 export default function PasswordScreen() {
   const [password, setPassword] = useState('');
@@ -14,7 +15,15 @@ export default function PasswordScreen() {
     setCount(null);
     setError('');
     try {
-      setCount(await checkPassword(password));
+            const found = await checkPassword(password);
+      setCount(found);
+      await addHistory({
+        feature: 'Password Check',
+        input: 'Password checked (not saved)',
+        result: found === 0
+          ? 'Not found in known breaches'
+          : `Found in data breaches, seen ${found.toLocaleString()} times`,
+      });
     } catch {
       setError('Could not check the password. Check your internet connection.');
     } finally {
