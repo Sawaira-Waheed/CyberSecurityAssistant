@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { analyzeMessage } from '../api';
 import { colors, radius, spacing } from '../theme';
+import { addHistory } from '../history';
 
 export default function MessageAnalyzerScreen() {
   const [message, setMessage] = useState('');
@@ -16,10 +17,15 @@ export default function MessageAnalyzerScreen() {
     setError('');
     try {
       const data = await analyzeMessage(message.trim());
-      if (data.error) {
+            if (data.error) {
         setError(data.error);
       } else {
         setResult(data.reply);
+        await addHistory({
+          feature: 'Scam Analyzer',
+          input: message.trim().slice(0, 120),
+          result: String(data.reply).split('\n')[0],
+        });
       }
     } catch {
       setError('Could not reach the server. Check that the backend is running.');
