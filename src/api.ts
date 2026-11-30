@@ -1,3 +1,4 @@
+import sha1 from 'js-sha1';
 import { BACKEND_URL } from './config';
 
 export async function checkUrl(url: string) {
@@ -7,4 +8,17 @@ export async function checkUrl(url: string) {
     body: JSON.stringify({ url }),
   });
   return res.json();
+}
+
+// Returns how many times the password appeared in known breaches (0 = not found).
+// Only the first 5 characters of the SHA-1 hash leave the phone.
+export async function checkPassword(password: string): Promise<number> {
+  const hash = sha1(password).toUpperCase();
+  const prefix = hash.slice(0, 5);
+  const suffix = hash.slice(5);
+
+  const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
+  const text = await res.text();
+  const match = text.split('\n').find(line => line.startsWith(suffix));
+  return match ? parseInt(match.split(':')[1], 10) : 0;
 }
