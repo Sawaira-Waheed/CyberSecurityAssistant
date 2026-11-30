@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
 import { askAssistant } from '../api';
+import { addHistory } from '../history';
 
 type Message = { id: string; role: 'user' | 'assistant'; text: string };
 
@@ -21,7 +22,13 @@ export default function ChatScreen() {
     let reply: string;
     try {
       const data = await askAssistant(text);
-      reply = data.reply ?? data.error ?? 'No response from the assistant.';
+            if (data.reply) {
+        await addHistory({
+          feature: 'Security Assistant',
+          input: text.slice(0, 120),
+          result: String(data.reply).slice(0, 200),
+        });
+      }
     } catch {
       reply = 'Could not reach the server. Check that the backend is running.';
     }

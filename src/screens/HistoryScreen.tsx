@@ -1,31 +1,28 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { getHistory, clearHistory, HistoryItem } from '../history';
 import { colors, radius, spacing } from '../theme';
 
 export default function HistoryScreen() {
   const [items, setItems] = useState<HistoryItem[]>([]);
+  const [confirming, setConfirming] = useState(false);
 
-  // Reload the list every time this screen is opened
   useFocusEffect(
     useCallback(() => {
       getHistory().then(setItems);
+      setConfirming(false);
     }, [])
   );
 
-  const handleClear = () => {
-    Alert.alert('Clear history?', 'All saved history on this phone will be deleted.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Clear',
-        style: 'destructive',
-        onPress: async () => {
-          await clearHistory();
-          setItems([]);
-        },
-      },
-    ]);
+  const handleClear = async () => {
+    if (!confirming) {
+      setConfirming(true);
+      return;
+    }
+    await clearHistory();
+    setItems([]);
+    setConfirming(false);
   };
 
   return (
@@ -45,9 +42,23 @@ export default function HistoryScreen() {
             </View>
           ))}
 
-          <TouchableOpacity style={styles.clearButton} onPress={handleClear} activeOpacity={0.85}>
-            <Text style={styles.clearText}>Clear History</Text>
-          </TouchableOpacity>
+          {confirming ? (
+            <View style={styles.confirmBox}>
+              <Text style={styles.confirmText}>Delete all history on this phone?</Text>
+              <View style={styles.confirmRow}>
+                <TouchableOpacity style={styles.cancelButton} onPress={() => setConfirming(false)} activeOpacity={0.85}>
+                  <Text style={styles.cancelText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.deleteButton} onPress={handleClear} activeOpacity={0.85}>
+                  <Text style={styles.deleteText}>Yes, delete</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          ) : (
+            <TouchableOpacity style={styles.clearButton} onPress={handleClear} activeOpacity={0.85}>
+              <Text style={styles.clearText}>Clear History</Text>
+            </TouchableOpacity>
+          )}
         </>
       )}
     </ScrollView>
@@ -70,6 +81,7 @@ const styles = StyleSheet.create({
   time: { color: colors.textDim, fontSize: 11 },
   input: { color: colors.text, fontSize: 14, fontWeight: '600' },
   result: { color: colors.textMuted, fontSize: 13, marginTop: spacing.xs, lineHeight: 19 },
+
   clearButton: {
     backgroundColor: colors.surfaceAlt,
     borderRadius: radius.md,
@@ -80,4 +92,34 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   clearText: { color: colors.danger, fontWeight: '700', fontSize: 15 },
+
+  confirmBox: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.danger,
+    padding: spacing.lg,
+    marginTop: spacing.md,
+  },
+  confirmText: { color: colors.text, fontSize: 15, fontWeight: '600', textAlign: 'center', marginBottom: spacing.md },
+  confirmRow: { flexDirection: 'row' },
+  cancelButton: {
+    flex: 1,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md,
+    alignItems: 'center',
+    marginRight: spacing.sm,
+  },
+  cancelText: { color: colors.textMuted, fontWeight: '600' },
+  deleteButton: {
+    flex: 1,
+    backgroundColor: colors.danger,
+    borderRadius: radius.sm,
+    padding: spacing.md,
+    alignItems: 'center',
+  },
+  deleteText: { color: '#fff', fontWeight: '700' },
 });
