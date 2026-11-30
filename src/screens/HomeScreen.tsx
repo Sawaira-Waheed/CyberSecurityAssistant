@@ -12,6 +12,21 @@ export default function HomeScreen({ navigation }: any) {
           <Text style={styles.heroSub}>Quick security checks, right from your phone.</Text>
         </View>
 
+        <TouchableOpacity
+          style={styles.chatCard}
+          onPress={() => navigation.navigate('Chat')}
+          activeOpacity={0.85}
+        >
+          <View style={styles.chatIconBox}>
+            <Text style={styles.icon}>💬</Text>
+          </View>
+          <View style={styles.chatText}>
+            <Text style={styles.chatTitle}>Got a security doubt?</Text>
+            <Text style={styles.chatSub}>Ask me anything. Get a clear answer in seconds.</Text>
+          </View>
+          <Text style={styles.chatArrow}>›</Text>
+        </TouchableOpacity>
+
         <Text style={styles.sectionTitle}>Explore</Text>
 
         <TouchableOpacity
@@ -44,21 +59,6 @@ export default function HomeScreen({ navigation }: any) {
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
       </ScrollView>
-
-      <TouchableOpacity
-        style={styles.chatButton}
-        onPress={() => navigation.navigate('Chat')}
-        activeOpacity={0.85}
-      >
-        <View style={styles.chatIconBox}>
-          <Text style={styles.icon}>💬</Text>
-        </View>
-        <View style={styles.chatText}>
-          <Text style={styles.chatTitle}>Ask the Security Assistant</Text>
-          <Text style={styles.chatSub}>Any cybersecurity question, answered</Text>
-        </View>
-        <Text style={styles.arrow}>›</Text>
-      </TouchableOpacity>
     </View>
   );
 }
@@ -75,11 +75,38 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     paddingVertical: spacing.xl,
     paddingHorizontal: spacing.lg,
-    marginBottom: spacing.xl,
+    marginBottom: spacing.lg,
   },
   heroIcon: { fontSize: 44, marginBottom: spacing.sm },
   heroTitle: { color: colors.text, fontSize: 24, fontWeight: '700' },
   heroSub: { color: colors.textMuted, fontSize: 14, marginTop: spacing.xs, textAlign: 'center' },
+
+  chatCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#7C3AED',
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    marginBottom: spacing.xl,
+    elevation: 6,
+    shadowColor: '#7C3AED',
+    shadowOpacity: 0.4,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  chatIconBox: {
+    width: 52,
+    height: 52,
+    borderRadius: radius.md,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.lg,
+  },
+  chatText: { flex: 1 },
+  chatTitle: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  chatSub: { color: 'rgba(255,255,255,0.85)', fontSize: 13, marginTop: 3 },
+  chatArrow: { color: '#fff', fontSize: 28, marginLeft: spacing.sm },
 
   sectionTitle: {
     color: colors.textDim,
@@ -113,31 +140,4 @@ const styles = StyleSheet.create({
   featureTitle: { color: colors.text, fontSize: 17, fontWeight: '600' },
   featureDesc: { color: colors.textMuted, fontSize: 13, marginTop: 3 },
   arrow: { color: colors.textDim, fontSize: 28, marginLeft: spacing.sm },
-
-  chatButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.primaryDark,
-    margin: spacing.xl,
-    marginTop: 0,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    elevation: 6,
-    shadowColor: colors.primary,
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
-  },
-  chatIconBox: {
-    width: 52,
-    height: 52,
-    borderRadius: radius.md,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: spacing.lg,
-  },
-  chatText: { flex: 1 },
-  chatTitle: { color: '#fff', fontSize: 17, fontWeight: '700' },
-  chatSub: { color: 'rgba(255,255,255,0.8)', fontSize: 13, marginTop: 3 },
 });
