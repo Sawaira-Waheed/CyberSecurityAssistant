@@ -72,8 +72,7 @@ app.post('/api/chat', async (req, res) => {
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.1-8b-instant', // check Groq's docs for current free models
-        messages: [
+model: 'openai/gpt-oss-20b',        messages: [
           {
             role: 'system',
             content:
