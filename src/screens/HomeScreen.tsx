@@ -133,6 +133,21 @@ export default function HomeScreen({ navigation }: any) {
           </View>
           <Text style={styles.arrow}>›</Text>
         </TouchableOpacity>
+
+                <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigation.navigate('WifiSafety')}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.iconBox, { backgroundColor: colors.primary + '22' }]}>
+            <Text style={styles.icon}>📶</Text>
+          </View>
+          <View style={styles.featureText}>
+            <Text style={styles.featureTitle}>Wi-Fi Safety</Text>
+            <Text style={styles.featureDesc}>Check if the Wi-Fi you are using is safe</Text>
+          </View>
+          <Text style={styles.arrow}>›</Text>
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );
