@@ -100,9 +100,10 @@ export default function ChatScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
+  style={styles.container}
+  behavior="padding"
+  keyboardVerticalOffset={90}
+>
       <FlatList
         ref={listRef}
         data={messages}
