@@ -12,11 +12,14 @@ export async function checkUrl(url: string) {
   return res.json();
 }
 
-export async function askAssistant(message: string) {
+export async function askAssistant(
+  message: string,
+  history: { role: string; content: string }[] = []
+) {
   const res = await fetch(`${BACKEND_URL}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({ message, history }),
   });
   return res.json();
 }

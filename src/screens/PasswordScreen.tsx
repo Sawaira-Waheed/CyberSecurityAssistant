@@ -10,7 +10,10 @@ export default function PasswordScreen() {
   const [error, setError] = useState('');
 
   const handleCheck = async () => {
-    if (!password) return;
+    if (!password) {
+  setError('Please enter a password first.');
+  return;
+}
     setLoading(true);
     setCount(null);
     setError('');

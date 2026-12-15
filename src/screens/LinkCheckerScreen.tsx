@@ -9,7 +9,10 @@ export default function LinkCheckerScreen() {
   const [result, setResult] = useState<any>(null);
 
   const handleCheck = async () => {
-    if (!url.trim()) return;
+    if (!url.trim()) {
+  setResult({ error: 'Please paste a link first.' });
+  return;
+}
     setLoading(true);
     setResult(null);
     try {

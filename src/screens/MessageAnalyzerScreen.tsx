@@ -11,7 +11,14 @@ export default function MessageAnalyzerScreen() {
   const [error, setError] = useState('');
 
   const handleAnalyze = async () => {
-    if (message.trim().length < 5) return;
+    if (message.trim().length === 0) {
+  setError('Please paste a message first.');
+  return;
+}
+if (message.trim().length < 5) {
+  setError('The message is too short to analyze.');
+  return;
+}
     setLoading(true);
     setResult('');
     setError('');

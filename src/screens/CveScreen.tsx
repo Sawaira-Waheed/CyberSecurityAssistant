@@ -10,7 +10,10 @@ export default function CveScreen() {
   const [result, setResult] = useState<any>(null);
 
   const handleLookup = async () => {
-    if (!cveId.trim()) return;
+    if (!cveId.trim()) {
+  setResult({ error: 'Please enter a CVE ID first, like CVE-2021-44228.' });
+  return;
+}
     setLoading(true);
     setResult(null);
     try {

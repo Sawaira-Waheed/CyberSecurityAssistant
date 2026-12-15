@@ -4,7 +4,7 @@ const cors = require('cors');
 
 const app = express();
 app.use(cors());
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '50kb' }));
 
 // Link safety check via Google Safe Browsing
 app.post('/api/check-url', async (req, res) => {
@@ -53,9 +53,9 @@ app.post('/api/check-url', async (req, res) => {
   }
 });
 
-// AI security assistant via Groq
+// AI security assistant via Groq (with conversation context and cut-off detection)
 app.post('/api/chat', async (req, res) => {
-  const { message } = req.body;
+  const { message, history } = req.body;
 
   if (typeof message !== 'string' || message.length === 0 || message.length > 1000) {
     return res.status(400).json({ error: 'Message must be 1 to 1000 characters.' });
@@ -63,6 +63,14 @@ app.post('/api/chat', async (req, res) => {
   if (!process.env.GROQ_API_KEY) {
     return res.status(500).json({ error: 'Groq API key is missing in backend/.env.' });
   }
+
+  // Keep the last 6 earlier messages so follow-up questions make sense
+  const past = Array.isArray(history)
+    ? history
+        .slice(-6)
+        .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+        .map(m => ({ role: m.role, content: m.content.slice(0, 1500) }))
+    : [];
 
   try {
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -72,16 +80,20 @@ app.post('/api/chat', async (req, res) => {
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-model: 'openai/gpt-oss-20b',        messages: [
+        model: 'openai/gpt-oss-20b',
+        messages: [
           {
             role: 'system',
             content:
               'You are a cybersecurity assistant. Answer only security-related questions in clear English. ' +
-              'Refuse requests to create malware, exploit systems, or attack others. Be concise.',
+              'Refuse requests to create malware, exploit systems, or attack others. ' +
+              'You may use **bold**, ## headings, and numbered or bullet lists. ' +
+              'If the user refers to a point number from your earlier answer, look at the earlier messages and explain that point.',
           },
+          ...past,
           { role: 'user', content: message },
         ],
-        max_tokens: 500,
+        max_tokens: 2000,
       }),
     });
     const data = await response.json();
@@ -91,12 +103,17 @@ model: 'openai/gpt-oss-20b',        messages: [
       return res.status(502).json({ error: 'AI check failed. See the backend terminal.' });
     }
 
-    res.json({ reply: data.choices?.[0]?.message?.content ?? 'No response.' });
+    const choice = data.choices?.[0];
+    res.json({
+      reply: choice?.message?.content ?? 'No response.',
+      truncated: choice?.finish_reason === 'length', // true means the answer was cut off
+    });
   } catch (err) {
     console.error(err);
     res.status(502).json({ error: 'AI service is unavailable.' });
   }
 });
+
 // Scam message analyzer via Groq
 app.post('/api/analyze-message', async (req, res) => {
   const { message } = req.body;
@@ -146,6 +163,7 @@ app.post('/api/analyze-message', async (req, res) => {
     res.status(502).json({ error: 'AI service is unavailable.' });
   }
 });
+
 // CVE lookup via NIST NVD (free, no key needed for light use)
 app.post('/api/cve', async (req, res) => {
   const { cveId } = req.body;
@@ -182,4 +200,5 @@ app.post('/api/cve', async (req, res) => {
     res.status(502).json({ error: 'CVE service is unavailable.' });
   }
 });
+
 app.listen(process.env.PORT || 3000, () => console.log('Backend running on port', process.env.PORT || 3000));
