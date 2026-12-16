@@ -191,4 +191,6 @@ This project is for learning purposes.
 
 ## 👩‍💻 Author
 
-**Sawaira Waheed**
+- Sawaira Waheed
+- Tehreem Fatima
+- Zakia Hameed
